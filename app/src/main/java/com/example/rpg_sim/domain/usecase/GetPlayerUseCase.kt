@@ -1,0 +1,8 @@
+package com.example.rpg_sim.domain.usecase
+
+import com.example.rpg_sim.data.repo.PlayerRepository
+import com.example.rpg_sim.domain.model.Player
+
+class GetPlayerUseCase(private val repo: PlayerRepository) {
+    suspend operator fun invoke(): Player? = repo.getPlayer()
+}
