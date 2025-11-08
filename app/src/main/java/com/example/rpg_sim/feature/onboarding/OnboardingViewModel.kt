@@ -6,6 +6,7 @@ import com.example.rpg_sim.domain.model.Appearance
 import com.example.rpg_sim.domain.model.Player
 import com.example.rpg_sim.domain.model.PlayerClass
 import com.example.rpg_sim.domain.usecase.CreatePlayerUseCase
+import com.example.rpg_sim.domain.validation.validatePlayerName
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,8 +40,11 @@ class OnboardingViewModel @Inject constructor(
     val state: StateFlow<OnbUiState> = _state
 
     fun onNameChange(value: String) {
-        val error = validateName(value)
-        _state.value = _state.value.copy(name = value, nameError = error)
+        val res = validatePlayerName(value)
+        _state.value = _state.value.copy(
+            name = value,
+            nameError = if (res.isValid || value.isBlank()) null else res.error
+        )
     }
 
     fun onSelectClass(c: PlayerClass) {
@@ -78,17 +82,19 @@ class OnboardingViewModel @Inject constructor(
 
     fun finish(onDone: () -> Unit) {
         val s = _state.value
+        val res = validatePlayerName(s.name)
 
-        if (!s.canNext) return
+        if (!res.isValid) return
 
         viewModelScope.launch {
             _state.value = s.copy(isSaving = true)
 
+            val normalized = res.normalized!!
             val player = Player(
-                name = s.name.trim(),
+                name = normalized,
                 clazz = s.clazz!!,
                 appearance = Appearance(s.portraitId!!),
-                level = 1, xp = 0, gold = 0, diamonds = 0
+                level = 1, xp = 0, gold = 0
             )
 
             createPlayer(player)

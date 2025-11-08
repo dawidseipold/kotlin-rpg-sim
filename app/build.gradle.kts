@@ -43,6 +43,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.foundation)
     // ── Room ───────────────────────
     val room_version = "2.8.3"
     ksp("androidx.room:room-compiler:$room_version")
@@ -60,6 +61,9 @@ dependencies {
     // ── Navigation Compose ───────────────────────────
     val nav_version = "2.9.6"
     implementation("androidx.navigation:navigation-compose:$nav_version")
+
+    implementation("io.coil-kt:coil-compose:2.6.0")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
     // ── Compose & AndroidX ───────────────
     implementation(libs.androidx.core.ktx)

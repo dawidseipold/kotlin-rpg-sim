@@ -13,4 +13,5 @@ class PlayerRepositoryImpl(
     override suspend fun getPlayer(): Player? = dao.get()?.toDomain()
     override fun observePlayer(): Flow<Player?> = dao.observe().map { it?.toDomain() }
     override suspend fun createOrReplace(player: Player) = dao.upsert(player.toEntity())
+    override suspend fun deletePlayer() = dao.deleteAll()
 }

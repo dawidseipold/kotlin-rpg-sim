@@ -7,4 +7,5 @@ interface PlayerRepository {
     suspend fun getPlayer(): Player?
     fun observePlayer(): Flow<Player?>
     suspend fun createOrReplace(player: Player)
+    suspend fun deletePlayer()
 }

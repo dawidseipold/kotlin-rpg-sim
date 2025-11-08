@@ -17,4 +17,7 @@ interface PlayerDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: PlayerEntity)
+
+    @Query("DELETE FROM players")
+    suspend fun deleteAll()
 }
