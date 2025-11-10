@@ -48,7 +48,7 @@ class OnboardingViewModel @Inject constructor(
     }
 
     fun onSelectClass(c: PlayerClass) {
-        _state.value = _state.value.copy(clazz = c)
+        _state.value = _state.value.copy(clazz = c, portraitId = null)
     }
 
     fun onSelectPortrait(id: String) {

@@ -8,7 +8,7 @@ data class NameValidation(
 
 fun validatePlayerName(
     input: String,
-    minLen: Int = 3,
+    minLen: Int = 8,
     maxLen: Int = 16,
     forbidden: List<String> = listOf("admin", "moderator", "root")
 ): NameValidation {

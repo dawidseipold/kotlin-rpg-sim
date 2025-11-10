@@ -41,11 +41,15 @@ fun StepName(
             onImeAction = {
                 if (error == null && name.isNotBlank()) onNext()
             },
-            labelText = "Enter your name to begin"
+            labelText = "Enter your name"
         )
 
         PrimaryButton(
-            text = "Next"
+            text = "Next",
+            enabled = error == null && name.isNotBlank(),
+            onClick = {
+                onNext()
+            }
         )
     }
 }
