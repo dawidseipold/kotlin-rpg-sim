@@ -94,7 +94,7 @@ class OnboardingViewModel @Inject constructor(
                 name = normalized,
                 clazz = s.clazz!!,
                 appearance = Appearance(s.portraitId!!),
-                level = 1, xp = 0, gold = 0
+                level = 1, xp = 0, gold = 0, diamonds = 0
             )
 
             createPlayer(player)
